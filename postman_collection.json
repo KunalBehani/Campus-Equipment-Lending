@@ -1,0 +1,241 @@
+{
+  "info": {
+    "name": "Campus Equipment Lending API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Spring Boot Lab 02 - Campus Equipment Lending API verification collection"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Profiles - Create Media Lab Lending Desk",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deskName\": \"Media Lab Lending Desk\",\n  \"email\": \"media-desk@example.test\",\n  \"equipmentSummary\": \"Camera and audio equipment\",\n  \"tags\": [\"media\"]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/profiles",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "profiles"]
+        }
+      }
+    },
+    {
+      "name": "Profiles - List All",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/profiles",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "profiles"]
+        }
+      }
+    },
+    {
+      "name": "Profiles - Get By ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/profiles/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "profiles", "1"]
+        }
+      }
+    },
+    {
+      "name": "Profiles - Search By Tag (Mixed Case)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/profiles/search?tag=MeDiA",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "profiles", "search"],
+          "query": [
+            {
+              "key": "tag",
+              "value": "MeDiA"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Profiles - Replace (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deskName\": \"Media Lab Lending Desk\",\n  \"email\": \"media-desk@example.test\",\n  \"equipmentSummary\": \"Camera, lens, and audio equipment\",\n  \"tags\": [\"media\", \"audio\"]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/profiles/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "profiles", "1"]
+        }
+      }
+    },
+    {
+      "name": "Profiles - Patch Single Field",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"equipmentSummary\": \"Camera and studio audio equipment\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/profiles/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "profiles", "1"]
+        }
+      }
+    },
+    {
+      "name": "Listings - Create Camera CAM-014",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"assetName\": \"Camera CAM-014\",\n  \"description\": \"Mirrorless camera kit with battery and bag\",\n  \"tags\": [\"camera\"],\n  \"ownerId\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/listings",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "listings"]
+        }
+      }
+    },
+    {
+      "name": "Listings - List All",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/listings",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "listings"]
+        }
+      }
+    },
+    {
+      "name": "Listings - Get By ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/listings/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "listings", "1"]
+        }
+      }
+    },
+    {
+      "name": "Listings - Search By Tag (Mixed Case)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/listings/search?tag=CaMeRa",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "listings", "search"],
+          "query": [
+            {
+              "key": "tag",
+              "value": "CaMeRa"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Listings - Find By Owner ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/listings/by-owner/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "listings", "by-owner", "1"]
+        }
+      }
+    },
+    {
+      "name": "Listings - Replace (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"assetName\": \"Camera CAM-014\",\n  \"description\": \"Mirrorless camera kit with 2 batteries and bag\",\n  \"tags\": [\"camera\", \"video\"],\n  \"ownerId\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/listings/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "listings", "1"]
+        }
+      }
+    },
+    {
+      "name": "Listings - Patch Single Field",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Mirrorless camera kit with extra battery and padded bag\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/listings/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "listings", "1"]
+        }
+      }
+    },
+    {
+      "name": "Errors - Unknown Owner (404)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/listings/by-owner/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "listings", "by-owner", "999"]
+        }
+      }
+    }
+  ]
+}
